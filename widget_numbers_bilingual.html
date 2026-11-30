@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Bilingual Numbers (1-10) | ตัวเลขไทย &amp; อังกฤษ</title>
+  <meta name="theme-color" content="#FFFDF5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kids Studio">
+  <link rel="apple-touch-icon" href="./img/icon-180.png">
+  <link rel="manifest" href="./manifest.json">
   <style>
     :root {
       --bg-color: #FFFDF5;
@@ -30,12 +37,18 @@
       background-color: var(--bg-color);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 8px 4px;
-      overflow-x: hidden;
+      padding: max(8px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+      overflow-wrap: break-word;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid #3867D6;
+      outline-offset: 3px;
     }
 
     header {
@@ -142,6 +155,9 @@
       flex-direction: column;
       align-items: center;
       cursor: pointer;
+      background: transparent;
+      border: none;
+      font-family: inherit;
     }
 
     .easel-card:active {
@@ -255,6 +271,8 @@
       align-items: center;
       justify-content: center;
       border-radius: 16px;
+      border: none;
+      font-family: inherit;
       background: #FFFFFF;
       box-shadow: 0 4px 10px rgba(0,0,0,0.06);
       cursor: pointer;
@@ -309,15 +327,29 @@
       position: fixed;
       top: 0;
       left: 0;
+      margin: 0;
+      border: none;
+      max-width: none;
+      max-height: none;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       background: #FFFFFF;
       z-index: 1000;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 4px;
+      padding: max(8px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+      overscroll-behavior: contain;
+    }
+    .trace-overlay::backdrop {
+      background: transparent;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog.trace-overlay[open] {
+      display: flex;
     }
 
     .trace-card {
@@ -461,16 +493,30 @@
       position: fixed;
       top: 0;
       left: 0;
+      margin: 0;
+      border: none;
+      max-width: none;
+      max-height: none;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       background: rgba(0,0,0,0.55);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      display: flex;
+      display: none;
       justify-content: center;
       align-items: center;
       z-index: 2100;
-      padding: 16px;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      overscroll-behavior: contain;
+    }
+    .guide-overlay::backdrop {
+      background: transparent;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog.guide-overlay[open] {
+      display: flex;
     }
 
     .guide-card {
@@ -557,23 +603,50 @@
     }
     .guide-done-btn:active { transform: scale(0.96); }
 
+    @media (pointer: coarse) {
+      .info-guide-btn,
+      .lang-flag-btn {
+        position: relative;
+      }
+      .info-guide-btn::after {
+        content: "";
+        position: absolute;
+        inset: -3px;
+      }
+      .lang-flag-btn::after {
+        content: "";
+        position: absolute;
+        inset: -8px -4px;
+      }
+      .close-guide-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body>
 
-  <canvas id="confettiCanvas"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <header>
     <div class="header-bar">
-      <div class="app-title-badge notranslate" translate="no" data-i18n-th="🎨 ตัวเลขไทย &amp; อังกฤษ ๑–๑๐ / 1–10" data-i18n-en="🎨 Bilingual Numbers (๑–๑๐ / 1–10)">🎨 ตัวเลขไทย &amp; อังกฤษ ๑–๑๐ / 1–10</div>
+      <h1 class="app-title-badge notranslate" translate="no" data-i18n-th="🎨 ตัวเลขไทย &amp; อังกฤษ ๑–๑๐ / 1–10" data-i18n-en="🎨 Bilingual Numbers (๑–๑๐ / 1–10)">🎨 ตัวเลขไทย &amp; อังกฤษ ๑–๑๐ / 1–10</h1>
       <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย">🇹🇭</button>
-        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English">🇬🇧</button>
+        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย" aria-label="ภาษาไทย">🇹🇭</button>
+        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English" aria-label="English">🇬🇧</button>
       </div>
       <div style="display: flex; gap: 5px; flex-shrink: 0;">
-        <a href="index.html" class="info-guide-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" title="กลับหน้ารวมแอป (Home Portal)" data-title-th="กลับหน้ารวมแอป" data-title-en="Home Studio Hub">🏠</a>
-        <a href="widget_alphabet.html" class="info-guide-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" title="ไปหน้า ก-ฮ & วาดชื่อ (Alphabet & Name Studio)" data-title-th="ไปหน้า ก-ฮ & วาดชื่อ" data-title-en="Alphabet & Name Studio">🔤</a>
-        <button class="info-guide-btn" onclick="openGuideModal()" title="คู่มือวิธีเล่น & บันทึกลงมือถือ (Parent Guide)" data-title-th="คู่มือวิธีเล่น & บันทึกลงมือถือ" data-title-en="Parent Guide">ℹ️</button>
+        <a href="index.html" class="info-guide-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" title="กลับหน้ารวมแอป (Home Portal)" aria-label="กลับหน้ารวมแอป" data-title-th="กลับหน้ารวมแอป" data-title-en="Home Studio Hub">🏠</a>
+        <a href="widget_alphabet.html" class="info-guide-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" title="ไปหน้า ก-ฮ & วาดชื่อ (Alphabet & Name Studio)" aria-label="ไปหน้า ก-ฮ & วาดชื่อ" data-title-th="ไปหน้า ก-ฮ & วาดชื่อ" data-title-en="Alphabet & Name Studio">🔤</a>
+        <button type="button" class="info-guide-btn" onclick="openGuideModal()" title="คู่มือวิธีเล่น & บันทึกลงมือถือ (Parent Guide)" aria-label="คู่มือวิธีเล่น & บันทึกลงมือถือ" data-title-th="คู่มือวิธีเล่น & บันทึกลงมือถือ" data-title-en="Parent Guide">ℹ️</button>
       </div>
     </div>
   </header>
@@ -588,9 +661,9 @@
     <div id="countingSection" class="studio-stage">
       <div class="easels-row">
         <!-- Thai Easel -->
-        <div class="easel-card" onclick="openTraceModal('thai')" title="แตะเพื่อระบายสีเลขไทย" data-title-th="แตะเพื่อระบายสีเลขไทย" data-title-en="Tap to trace Thai digit">
+        <button type="button" class="easel-card" onclick="openTraceModal('thai')" title="แตะเพื่อระบายสีเลขไทย" aria-label="แตะเพื่อระบายสีเลขไทย" data-title-th="แตะเพื่อระบายสีเลขไทย" data-title-en="Tap to trace Thai digit">
           <div class="easel-svg-wrap">
-            <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
               <line x1="20" y1="95" x2="45" y2="15" stroke="#C07D3E" stroke-width="4.5" stroke-linecap="round"/>
               <line x1="80" y1="95" x2="55" y2="15" stroke="#C07D3E" stroke-width="4.5" stroke-linecap="round"/>
               <line x1="50" y1="12" x2="50" y2="95" stroke="#A7682C" stroke-width="4" stroke-linecap="round"/>
@@ -602,12 +675,12 @@
             </svg>
           </div>
           <span class="easel-hint" data-i18n-th="🎨 วาดเลขไทย" data-i18n-en="🎨 Draw Thai">🎨 วาดเลขไทย</span>
-        </div>
+        </button>
 
         <!-- English Easel -->
-        <div class="easel-card" onclick="openTraceModal('english')" title="Tap to paint English digit">
+        <button type="button" class="easel-card" onclick="openTraceModal('english')" title="Tap to paint English digit" aria-label="Tap to paint English digit">
           <div class="easel-svg-wrap">
-            <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
               <line x1="20" y1="95" x2="45" y2="15" stroke="#C07D3E" stroke-width="4.5" stroke-linecap="round"/>
               <line x1="80" y1="95" x2="55" y2="15" stroke="#C07D3E" stroke-width="4.5" stroke-linecap="round"/>
               <line x1="50" y1="12" x2="50" y2="95" stroke="#A7682C" stroke-width="4" stroke-linecap="round"/>
@@ -619,24 +692,24 @@
             </svg>
           </div>
           <span class="easel-hint">🎨 Draw Number</span>
-        </div>
+        </button>
       </div>
 
       <!-- Twin Number Cards -->
       <div class="twin-cards-row notranslate" translate="no">
-        <div class="num-card card-thai notranslate" translate="no" onclick="speakThaiOnly()" title="แตะฟังเสียงไทย">
-          <span class="card-flag-badge">🇹🇭</span>
+        <button type="button" class="num-card card-thai notranslate" translate="no" style="font-family: inherit;" onclick="speakThaiOnly()" title="แตะฟังเสียงไทย" aria-label="แตะฟังเสียงไทย">
+          <span class="card-flag-badge" aria-hidden="true">🇹🇭</span>
           <span class="big-digit thai-color notranslate" translate="no" id="displayThai">๑</span>
           <span class="word-label notranslate" translate="no" id="wordThai">หนึ่ง</span>
-        </div>
+        </button>
 
-        <div class="equals-badge notranslate" translate="no">=</div>
+        <div class="equals-badge notranslate" translate="no" aria-hidden="true">=</div>
 
-        <div class="num-card card-eng notranslate" translate="no" onclick="speakEngOnly()" title="Tap to hear English">
-          <span class="card-flag-badge">🇺🇸</span>
+        <button type="button" class="num-card card-eng notranslate" translate="no" style="font-family: inherit;" onclick="speakEngOnly()" title="Tap to hear English" aria-label="Tap to hear English">
+          <span class="card-flag-badge" aria-hidden="true">🇺🇸</span>
           <span class="big-digit eng-color notranslate" translate="no" id="displayArabic">1</span>
           <span class="word-label notranslate" translate="no" id="wordEng">One</span>
-        </div>
+        </button>
       </div>
 
       <!-- Fruit Counters Grid -->
@@ -647,20 +720,20 @@
 
     <!-- Navigation Controls -->
     <div class="controls-bar" id="countingControls">
-      <button class="circle-nav-btn prev-circle" onclick="prevNumber()" title="ก่อนหน้า">⬅️</button>
+      <button type="button" class="circle-nav-btn prev-circle" onclick="prevNumber()" title="ก่อนหน้า" aria-label="ก่อนหน้า" data-title-th="ก่อนหน้า" data-title-en="Previous Number">⬅️</button>
       <div class="tap-count-hint" data-i18n-th="👇 จิ้มลูกผลไม้เพื่อนับ" data-i18n-en="👇 Tap Fruit to Count">👇 จิ้มลูกผลไม้เพื่อนับ</div>
-      <button class="circle-nav-btn next-circle" onclick="nextNumber()" title="ต่อไป">➡️</button>
+      <button type="button" class="circle-nav-btn next-circle" onclick="nextNumber()" title="ต่อไป" aria-label="ต่อไป" data-title-th="ต่อไป" data-title-en="Next Number">➡️</button>
     </div>
 
 
   </main>
 
   <!-- Fullscreen Drawing Modal (Wall-to-Wall 460px) -->
-  <div id="traceOverlay" class="trace-overlay">
+  <dialog id="traceOverlay" class="trace-overlay" aria-labelledby="traceHeaderTitle">
     <div class="trace-card">
       <div class="trace-header">
-        <div class="trace-title" id="traceHeaderTitle">🎨 วาดระบายสี ๑</div>
-        <button class="close-trace-btn" onclick="closeTraceModal()">✕</button>
+        <h2 class="trace-title" id="traceHeaderTitle">🎨 วาดระบายสี ๑</h2>
+        <button type="button" class="close-trace-btn" onclick="closeTraceModal()" title="ปิด" aria-label="ปิด" data-title-th="ปิด" data-title-en="Close">✕</button>
       </div>
 
       <div class="canvas-container">
@@ -668,12 +741,12 @@
       </div>
 
       <div class="trace-actions">
-        <button class="borderless-icon-btn" onclick="clearTraceCanvas()" title="ลบเขียนใหม่">🧽</button>
-        <button class="borderless-icon-btn" onclick="replayTraceCoaching()" title="ฟังวิธีเขียน / Hear how to write">🔊</button>
-        <button class="borderless-icon-btn" onclick="finishTrace()" title="เสร็จแล้ว">👍</button>
+        <button type="button" class="borderless-icon-btn" onclick="clearTraceCanvas()" title="ลบเขียนใหม่" aria-label="ลบเขียนใหม่" data-title-th="ลบเขียนใหม่" data-title-en="Erase">🧽</button>
+        <button type="button" class="borderless-icon-btn" onclick="replayTraceCoaching()" title="ฟังวิธีเขียน / Hear how to write" aria-label="ฟังวิธีเขียน" data-title-th="ฟังวิธีเขียน" data-title-en="Hear how to write">🔊</button>
+        <button type="button" class="borderless-icon-btn" onclick="finishTrace()" title="เสร็จแล้ว" aria-label="เสร็จแล้ว" data-title-th="เสร็จแล้ว" data-title-en="Done">👍</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script>
     // Embedded Audio Pack
@@ -827,12 +900,14 @@
 
       const emoji = fruitEmojis[currentIndex % fruitEmojis.length];
       const grid = document.getElementById("fruitGrid");
-      grid.innerHTML = "";
+      grid.replaceChildren();
 
       for (let i = 0; i < data.count; i++) {
-        const item = document.createElement("div");
+        const item = document.createElement("button");
+        item.type = "button";
         item.className = "fruit-item";
         item.innerText = emoji;
+        item.setAttribute("aria-label", String(i + 1));
         item.onclick = () => {
           item.classList.add("popped");
           speakBothSequential(i + 1);
@@ -1149,7 +1224,12 @@
         : (type === "thai" ? "เลขไทย " : "เลขอารบิก ");
 
       document.getElementById("traceHeaderTitle").innerText = (isEn ? "🎨 Trace " : "🎨 ลากเส้นตามรอย ") + langLabel + char;
-      document.getElementById("traceOverlay").style.display = "flex";
+      const overlay = document.getElementById("traceOverlay");
+      if (typeof overlay.showModal === "function" && !overlay.open) {
+        overlay.showModal();
+      } else {
+        overlay.style.display = "flex";
+      }
       initTraceModel();
       const numKey = String(currentIndex + 1);
       const stateKey = type + "_" + numKey;
@@ -1160,7 +1240,12 @@
 
     function closeTraceModal() {
       stopAllAudio();
-      document.getElementById("traceOverlay").style.display = "none";
+      const overlay = document.getElementById("traceOverlay");
+      if (typeof overlay.close === "function" && overlay.open) {
+        overlay.close();
+      } else {
+        overlay.style.display = "none";
+      }
     }
 
     function clearTraceCanvas() {
@@ -1292,10 +1377,26 @@
     renderCountingStage();
   
     function openGuideModal() {
-      document.getElementById("guideOverlay").style.display = "flex";
+      const overlay = document.getElementById("guideOverlay");
+      if (typeof overlay.showModal === "function" && !overlay.open) {
+        overlay.showModal();
+      } else {
+        overlay.style.display = "flex";
+      }
     }
     function closeGuideModal(e) {
-      document.getElementById("guideOverlay").style.display = "none";
+      const overlay = document.getElementById("guideOverlay");
+      if (e && e.target && e.target !== overlay) return;
+      if (typeof overlay.close === "function" && overlay.open) {
+        overlay.close();
+      } else {
+        overlay.style.display = "none";
+      }
+    }
+
+    const traceOverlayEl = document.getElementById("traceOverlay");
+    if (traceOverlayEl && typeof traceOverlayEl.addEventListener === "function") {
+      traceOverlayEl.addEventListener("close", () => stopAllAudio());
     }
 
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
@@ -1303,11 +1404,11 @@
     }
   </script>
   <!-- Parent Guide Modal -->
-  <div id="guideOverlay" class="guide-overlay" style="display:none;" onclick="closeGuideModal(event)">
+  <dialog id="guideOverlay" class="guide-overlay" aria-labelledby="guideModalTitle" onclick="closeGuideModal(event)">
     <div class="guide-card" onclick="event.stopPropagation()">
       <div class="guide-header">
-        <div class="guide-title" data-i18n-th="📖 คู่มือวิธีเล่น (Parent Guide)" data-i18n-en="📖 Parent Guide">📖 คู่มือวิธีเล่น (Parent Guide)</div>
-        <button class="close-guide-btn" onclick="closeGuideModal()">✕</button>
+        <h2 class="guide-title" id="guideModalTitle" data-i18n-th="📖 คู่มือวิธีเล่น (Parent Guide)" data-i18n-en="📖 Parent Guide">📖 คู่มือวิธีเล่น (Parent Guide)</h2>
+        <button type="button" class="close-guide-btn" onclick="closeGuideModal()" title="ปิด" aria-label="ปิด" data-title-th="ปิด" data-title-en="Close">✕</button>
       </div>
 
       <div class="guide-content">
@@ -1326,9 +1427,9 @@
         </div>
       </div>
 
-      <button class="guide-done-btn" onclick="closeGuideModal()" data-i18n-th="เข้าใจแล้ว 👍 (Got It!)" data-i18n-en="Got It 👍">เข้าใจแล้ว 👍 (Got It!)</button>
+      <button type="button" class="guide-done-btn" onclick="closeGuideModal()" data-i18n-th="เข้าใจแล้ว 👍 (Got It!)" data-i18n-en="Got It 👍">เข้าใจแล้ว 👍 (Got It!)</button>
     </div>
-  </div>
+  </dialog>
 
   <script src="./ui_lang.js"></script>
 </body>

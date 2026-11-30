@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kids Learning Studio Hub | บ้านการเรียนรู้หนูน้อย</title>
+  <meta name="theme-color" content="#FFFDF5">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Kids Hub">
+  <link rel="apple-touch-icon" href="./img/icon-180.png">
   <link rel="manifest" href="./manifest.json">
   <style>
     :root {
@@ -32,11 +35,17 @@
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 14px calc(24px + env(safe-area-inset-bottom)) 14px;
-      overflow-x: hidden;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      overflow-wrap: break-word;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid #6C5CE7;
+      outline-offset: 3px;
     }
 
     /* Portal Header */
@@ -144,6 +153,8 @@
       gap: 8px;
       background: linear-gradient(135deg, #FFEAA7, #FDCB6E);
       color: #6C5CE7;
+      border: none;
+      font-family: inherit;
       font-size: 1.05rem;
       font-weight: 900;
       padding: 6px 18px;
@@ -171,6 +182,11 @@
       display: flex;
       align-items: center;
       gap: 16px;
+      width: 100%;
+      border: none;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
       text-decoration: none;
       color: #FFFFFF;
       border-radius: 26px;
@@ -389,6 +405,23 @@
       transform: translateY(0);
       opacity: 1;
     }
+
+    @media (pointer: coarse) {
+      .lang-flag-btn {
+        position: relative;
+      }
+      .lang-flag-btn::after {
+        content: "";
+        position: absolute;
+        inset: -6px -4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -402,19 +435,19 @@
         <span class="family-sister" data-i18n-th="🌟 พี่ดาด้า (7 ขวบ)" data-i18n-en="🌟 Dada (Age 7)">🌟 พี่ดาด้า (7 ขวบ)</span>
       </div>
       <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย">🇹🇭</button>
-        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English">🇬🇧</button>
+        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย" aria-label="ภาษาไทย">🇹🇭</button>
+        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English" aria-label="English">🇬🇧</button>
       </div>
     </div>
 
     <h1 class="portal-title" data-i18n-th="🎨 บ้านการเรียนรู้หนูน้อย" data-i18n-en="🎨 Kids Learning Studio Hub">🎨 บ้านการเรียนรู้หนูน้อย</h1>
     <div class="portal-subtitle">Dada &amp; Jayda's Learning Studio Hub</div>
 
-    <div class="star-banner" id="totalStarsBanner" onclick="celebrateStars()">
+    <button type="button" class="star-banner" id="totalStarsBanner" onclick="celebrateStars()">
       <span data-i18n-th="⭐ ดาวสะสมทั้งหมด:" data-i18n-en="⭐ Total Stars:">⭐ ดาวสะสมทั้งหมด:</span>
       <span id="totalStarCount">0</span>
       <span data-i18n-th="ดวง 🎉" data-i18n-en="stars 🎉">ดวง 🎉</span>
-    </div>
+    </button>
   </header>
 
   <!-- Big Artwork Tiles Container -->
@@ -496,8 +529,8 @@
     </a>
 
     <!-- Tile 6: Math Subtraction Challenge (Upcoming) -->
-    <div class="app-tile tile-subtraction" onclick="triggerComingSoon('เกมลบเลขแสนสนุก', 'Subtraction Challenge')">
-      <div class="tile-art">
+    <button type="button" class="app-tile tile-subtraction" onclick="triggerComingSoon('เกมลบเลขแสนสนุก', 'Subtraction Challenge')">
+      <div class="tile-art" aria-hidden="true">
         <div class="tile-art-icon">➖</div>
         <div class="tile-art-sub">5 − 2</div>
       </div>
@@ -507,12 +540,12 @@
         <div class="tile-desc-en">Math Subtraction Challenge</div>
         <div class="tile-badge" data-i18n-th="⏳ เร็วๆ นี้ (Coming Soon)" data-i18n-en="⏳ Coming Soon">⏳ เร็วๆ นี้ (Coming Soon)</div>
       </div>
-      <div class="tile-arrow">🔒</div>
-    </div>
+      <div class="tile-arrow" aria-hidden="true">🔒</div>
+    </button>
 
     <!-- Tile 7: Thai Spelling & Reading (Upcoming) -->
-    <div class="app-tile tile-spelling" onclick="triggerComingSoon('หัดอ่าน &amp; สะกดคำ', 'Spelling Studio')">
-      <div class="tile-art">
+    <button type="button" class="app-tile tile-spelling" onclick="triggerComingSoon('หัดอ่าน &amp; สะกดคำ', 'Spelling Studio')">
+      <div class="tile-art" aria-hidden="true">
         <div class="tile-art-icon">📖</div>
         <div class="tile-art-sub">สระ-คำ</div>
       </div>
@@ -522,8 +555,8 @@
         <div class="tile-desc-en">Thai Spelling &amp; Word Reading</div>
         <div class="tile-badge" data-i18n-th="⏳ เร็วๆ นี้ (Coming Soon)" data-i18n-en="⏳ Coming Soon">⏳ เร็วๆ นี้ (Coming Soon)</div>
       </div>
-      <div class="tile-arrow">🔒</div>
-    </div>
+      <div class="tile-arrow" aria-hidden="true">🔒</div>
+    </button>
 
   </main>
 
@@ -543,7 +576,7 @@
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toastMsg" class="toast-msg">กำลังเตรียมความสนุกให้อยู่นะคะ คนเก่ง! ✨</div>
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite">กำลังเตรียมความสนุกให้อยู่นะคะ คนเก่ง! ✨</div>
 
   <script>
     // Audio Context for instant tactile feedback

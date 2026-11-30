@@ -3,32 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Jayda &amp; Dada Alphabet | ก-ฮ &amp; วาดชื่อหนูน้อย</title>
+  <meta name="theme-color" content="#FFFDF5">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Kids Studio">
+  <link rel="apple-touch-icon" href="./img/icon-180.png">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./alphabet_core.css">
 </head>
 <body>
 
-  <canvas id="confettiCanvas"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <!-- PORTRAIT MODE HEADER -->
   <header>
     <div class="header-bar">
       <div style="display: flex; gap: 4px; flex-shrink: 0;">
-        <a href="index.html" class="header-btn" style="text-decoration:none;" title="กลับหน้ารวมแอป (Home Portal)" data-title-th="กลับหน้ารวมแอป" data-title-en="Home Studio Hub">🏠</a>
-        <a href="widget_numbers.html" class="header-btn" style="text-decoration:none;" title="ไปหน้านับเลข ๑-๑๐ (Numbers App)" data-title-th="ไปหน้านับเลข ๑-๑๐" data-title-en="Thai Numbers App">🔢</a>
+        <a href="index.html" class="header-btn" style="text-decoration:none;" title="กลับหน้ารวมแอป (Home Portal)" aria-label="กลับหน้ารวมแอป" data-title-th="กลับหน้ารวมแอป" data-title-en="Home Studio Hub">🏠</a>
+        <a href="widget_numbers.html" class="header-btn" style="text-decoration:none;" title="ไปหน้านับเลข ๑-๑๐ (Numbers App)" aria-label="ไปหน้านับเลข ๑-๑๐" data-title-th="ไปหน้านับเลข ๑-๑๐" data-title-en="Thai Numbers App">🔢</a>
       </div>
-      <div class="app-title-badge notranslate" translate="no" data-i18n-th="🎨 ก-ฮ เจด้า &amp; ดาด้า" data-i18n-en="🎨 Jayda &amp; Dada Alphabet">🎨 ก-ฮ เจด้า &amp; ดาด้า</div>
+      <h1 class="app-title-badge notranslate" translate="no" data-i18n-th="🎨 ก-ฮ เจด้า &amp; ดาด้า" data-i18n-en="🎨 Jayda &amp; Dada Alphabet">🎨 ก-ฮ เจด้า &amp; ดาด้า</h1>
       <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย">🇹🇭</button>
-        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English">🇬🇧</button>
+        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย" aria-label="ภาษาไทย">🇹🇭</button>
+        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English" aria-label="English">🇬🇧</button>
       </div>
-      <button class="header-btn" onclick="toggleLandscapeManual()" title="สลับโหมดเขียนชื่อแนวนอน (Landscape Mode)" data-title-th="สลับโหมดเขียนชื่อแนวนอน" data-title-en="Sideways Name Studio">🔄</button>
-      <button class="header-btn" id="momSettingsBtn" title="Mom's Settings (Hold 2s)">⚙️</button>
+      <button type="button" class="header-btn" onclick="toggleLandscapeManual()" title="สลับโหมดเขียนชื่อแนวนอน (Landscape Mode)" aria-label="สลับโหมดเขียนชื่อแนวนอน" data-title-th="สลับโหมดเขียนชื่อแนวนอน" data-title-en="Sideways Name Studio">🔄</button>
+      <button type="button" class="header-btn" id="momSettingsBtn" title="Mom's Settings (Hold 2s)" aria-label="Mom's Settings (Hold 2s)">⚙️</button>
     </div>
   </header>
 
@@ -46,38 +49,38 @@
         <div class="mnemonic-th" id="heroMnemonicTh">ก เอ๋ย ก ไก่</div>
         <div class="mnemonic-en" id="heroMnemonicEn">Gor Gai (Chicken)</div>
       </div>
-      <div class="hero-emoji" id="heroEmoji">🐔</div>
+      <div class="hero-emoji" id="heroEmoji" aria-hidden="true">🐔</div>
 
       <div class="hero-actions">
-        <button class="sound-pulse-btn" onclick="speakCurrentConsonant()" title="ฟังเสียง" data-title-th="ฟังเสียง" data-title-en="Play Sound">🔊</button>
+        <button type="button" class="sound-pulse-btn" onclick="speakCurrentConsonant()" title="ฟังเสียง" aria-label="ฟังเสียง" data-title-th="ฟังเสียง" data-title-en="Play Sound">🔊</button>
         <!-- Three Hands Holding Pens / Crayons (Zero Text) -->
-        <button class="hands-practice-btn" onclick="openTraceModal()" title="วาดพยัญชนะ (Trace Letter)" data-title-th="วาดพยัญชนะ" data-title-en="Trace Letter">
-          <span class="hand-icon">✍️</span>
-          <span class="hand-icon">🖍️</span>
-          <span class="hand-icon">✏️</span>
+        <button type="button" class="hands-practice-btn" onclick="openTraceModal()" title="วาดพยัญชนะ (Trace Letter)" aria-label="วาดพยัญชนะ" data-title-th="วาดพยัญชนะ" data-title-en="Trace Letter">
+          <span class="hand-icon" aria-hidden="true">✍️</span>
+          <span class="hand-icon" aria-hidden="true">🖍️</span>
+          <span class="hand-icon" aria-hidden="true">✏️</span>
         </button>
       </div>
     </div>
 
     <!-- Navigation Arrows -->
     <div class="nav-row">
-      <button class="nav-arrow-btn" onclick="prevConsonant()">❮</button>
+      <button type="button" class="nav-arrow-btn" onclick="prevConsonant()" title="ตัวก่อนหน้า" aria-label="ตัวก่อนหน้า" data-title-th="ตัวก่อนหน้า" data-title-en="Previous Letter">❮</button>
       <div class="letter-counter" id="letterCounter">๑ / ๔๔</div>
-      <button class="nav-arrow-btn" onclick="nextConsonant()">❯</button>
+      <button type="button" class="nav-arrow-btn" onclick="nextConsonant()" title="ตัวต่อไป" aria-label="ตัวต่อไป" data-title-th="ตัวต่อไป" data-title-en="Next Letter">❯</button>
     </div>
 
     <!-- Alphabet Quick Drawer -->
-    <div class="alphabet-grid-wrap">
+    <div class="alphabet-grid-wrap" tabindex="0" role="region" aria-label="พยัญชนะ ก-ฮ">
       <div class="alphabet-pills" id="alphaPillsContainer"></div>
     </div>
   </main>
 
   <!-- TRACING MODAL (PORTRAIT) - DYNAMIC GLASS SCALING -->
-  <div class="trace-modal" id="traceModal">
+  <dialog class="trace-modal" id="traceModal" aria-labelledby="traceHeaderTitle">
     <div class="trace-card">
       <div class="trace-header">
-        <div class="trace-title" id="traceHeaderTitle">🎨 วาดลายเส้น ก ไก่</div>
-        <button class="close-trace-btn" onclick="closeTraceModal()">✕</button>
+        <h2 class="trace-title" id="traceHeaderTitle">🎨 วาดลายเส้น ก ไก่</h2>
+        <button type="button" class="close-trace-btn" onclick="closeTraceModal()" title="ปิด" aria-label="ปิด" data-title-th="ปิด" data-title-en="Close">✕</button>
       </div>
 
       <div class="canvas-container">
@@ -85,30 +88,30 @@
       </div>
 
       <div class="trace-actions">
-        <button class="tool-btn" onclick="clearTraceCanvas()" data-i18n-th="🧽 ลบใหม่" data-i18n-en="🧽 Erase">🧽 ลบใหม่</button>
-        <button class="tool-btn" onclick="speakTraceCoaching()" data-i18n-th="🔊 ฟังวิธีเขียน" data-i18n-en="🔊 Hear Guide">🔊 ฟังวิธีเขียน</button>
-        <button class="tool-btn" onclick="nextConsonantFromModal()" data-i18n-th="ตัวต่อไป ❯" data-i18n-en="Next ❯">ตัวต่อไป ❯</button>
+        <button type="button" class="tool-btn" onclick="clearTraceCanvas()" data-i18n-th="🧽 ลบใหม่" data-i18n-en="🧽 Erase">🧽 ลบใหม่</button>
+        <button type="button" class="tool-btn" onclick="speakTraceCoaching()" data-i18n-th="🔊 ฟังวิธีเขียน" data-i18n-en="🔊 Hear Guide">🔊 ฟังวิธีเขียน</button>
+        <button type="button" class="tool-btn" onclick="nextConsonantFromModal()" data-i18n-th="ตัวต่อไป ❯" data-i18n-en="Next ❯">ตัวต่อไป ❯</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- LANDSCAPE NAME STUDIO (TWO-PORTRAIT PICKER + FULL GLASS CANVAS) -->
   <div id="landscapeContainer" class="picker-mode">
     <!-- Two-Portrait Picker Screen -->
     <div class="portrait-picker-stage" id="portraitPickerStage">
-      <button class="picker-close-btn" onclick="toggleLandscapeManual()" title="กลับหน้า ก-ฮ" aria-label="กลับหน้า ก-ฮ">✕</button>
-      <button class="girl-portrait-btn jayda" onclick="selectGirl('jayda')" aria-label="เจด้า">
-        <img src="./img/jayda.jpg" alt="เจด้า">
+      <button type="button" class="picker-close-btn" onclick="toggleLandscapeManual()" title="กลับหน้า ก-ฮ" aria-label="กลับหน้า ก-ฮ">✕</button>
+      <button type="button" class="girl-portrait-btn jayda" onclick="selectGirl('jayda')" aria-label="เจด้า">
+        <img src="./img/jayda.jpg" alt="เจด้า" width="480" height="480" decoding="async">
       </button>
-      <button class="girl-portrait-btn dada" onclick="selectGirl('dada')" aria-label="ดาด้า">
-        <img src="./img/dada.jpg" alt="ดาด้า">
+      <button type="button" class="girl-portrait-btn dada" onclick="selectGirl('dada')" aria-label="ดาด้า">
+        <img src="./img/dada.jpg" alt="ดาด้า" width="480" height="480" decoding="async">
       </button>
     </div>
 
     <!-- Multi-Letter Tracing Stage (Expanded Full Height + Floating Corner Buttons) -->
     <div class="name-canvas-stage" id="nameCanvasStage">
       <div class="landscape-canvas-box" id="nameCanvasBox">
-        <button class="floating-canvas-btn floating-back-btn" onclick="resetNameStudio()" title="กลับไปเลือกรูปน้อง" aria-label="กลับไปเลือกรูปน้อง">
+        <button type="button" class="floating-canvas-btn floating-back-btn" onclick="resetNameStudio()" title="กลับไปเลือกรูปน้อง" aria-label="กลับไปเลือกรูปน้อง">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="kidBackGrad" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
@@ -119,24 +122,24 @@
             <path d="M14.5 7.5L5.5 16L14.5 24.5C15.6 25.5 17.4 24.8 17.4 23.2V19.2H24.5C26.2 19.2 27.5 17.9 27.5 16.2V15.8C27.5 14.1 26.2 12.8 24.5 12.8H17.4V8.8C17.4 7.2 15.6 6.5 14.5 7.5Z" fill="url(#kidBackGrad)" stroke="#D6336C" stroke-width="2" stroke-linejoin="round"/>
           </svg>
         </button>
-        <button class="floating-canvas-btn floating-clear-btn" onclick="clearNameCanvas()" title="ลบวาดใหม่" aria-label="ลบวาดใหม่">🧽</button>
+        <button type="button" class="floating-canvas-btn floating-clear-btn" onclick="clearNameCanvas()" title="ลบวาดใหม่" aria-label="ลบวาดใหม่">🧽</button>
         <canvas id="nameCanvas"></canvas>
       </div>
     </div>
   </div>
 
   <!-- MOM'S SETTINGS MODAL -->
-  <div class="settings-modal" id="settingsModal">
+  <dialog class="settings-modal" id="settingsModal" aria-labelledby="settingsModalTitle">
     <div class="settings-box">
-      <div class="settings-title" data-i18n-th="⚙️ ตั้งค่าสำหรับคุณแม่ / คุณยาย" data-i18n-en="⚙️ Parent Settings">⚙️ ตั้งค่าสำหรับคุณแม่ / คุณยาย</div>
+      <h2 class="settings-title" id="settingsModalTitle" data-i18n-th="⚙️ ตั้งค่าสำหรับคุณแม่ / คุณยาย" data-i18n-en="⚙️ Parent Settings">⚙️ ตั้งค่าสำหรับคุณแม่ / คุณยาย</h2>
 
       <div class="setting-row">
         <div>
-          <div class="setting-label" data-i18n-th="เลื่อนตัวอักษรถัดไปอัตโนมัติ" data-i18n-en="Auto-Advance to Next Letter">เลื่อนตัวอักษรถัดไปอัตโนมัติ</div>
+          <div class="setting-label" id="autoAdvanceLabel" data-i18n-th="เลื่อนตัวอักษรถัดไปอัตโนมัติ" data-i18n-en="Auto-Advance to Next Letter">เลื่อนตัวอักษรถัดไปอัตโนมัติ</div>
           <div style="font-size: 0.8rem; color: #718096;" data-i18n-th="(Auto-Advance to next letter)" data-i18n-en="Moves forward after tracing">Moves forward after tracing</div>
         </div>
         <label class="toggle-switch">
-          <input type="checkbox" id="autoAdvanceToggle" onchange="toggleAutoAdvance(this.checked)">
+          <input type="checkbox" id="autoAdvanceToggle" aria-labelledby="autoAdvanceLabel" onchange="toggleAutoAdvance(this.checked)">
           <span class="slider"></span>
         </label>
       </div>
@@ -146,14 +149,14 @@
         * เปิดสวิตช์: เลื่อนไปตัวถัดไปเมื่อเขียนเสร็จ
       </div>
 
-      <button class="close-settings-btn" onclick="closeSettingsModal()" data-i18n-th="เรียบร้อย (Close)" data-i18n-en="Done (Close)">เรียบร้อย (Close)</button>
+      <button type="button" class="close-settings-btn" onclick="closeSettingsModal()" data-i18n-th="เรียบร้อย (Close)" data-i18n-en="Done (Close)">เรียบร้อย (Close)</button>
     </div>
-  </div>
+  </dialog>
 
   <script>
     window.ALPHABET_CONFIG = {
       enableNameStudio: true,
-      cacheName: "glw-leda-v13",
+      cacheName: "glw-leda-v14",
       starsStorageKey: "boo_boo_stars_alpha",
       kids: {
         jayda: {

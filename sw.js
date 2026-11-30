@@ -1,4 +1,4 @@
-const CACHE_NAME = "glw-leda-v13";
+const CACHE_NAME = "glw-leda-v14";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,15 @@ const CORE_ASSETS = [
   "./widget_numbers_bilingual.html",
   "./widget_alphabet.html",
   "./widget_addition.html",
-  "./img/alphabet_icon.svg"
+  "./img/alphabet_icon.svg",
+  "./img/jayda.jpg",
+  "./img/dada.jpg",
+  "./img/icon-180.png",
+  "./img/icon-192.png",
+  "./img/icon-512.png",
+  "./img/alphabet-icon-180.png",
+  "./img/alphabet-icon-192.png",
+  "./img/alphabet-icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -31,18 +39,26 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  const isDoc = event.request.mode === "navigate" || event.request.url.endsWith(".html") || event.request.url.endsWith("/");
+  if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  if (self.location && reqUrl.origin !== self.location.origin) return;
+
+  const isDoc =
+    event.request.mode === "navigate" ||
+    reqUrl.pathname.endsWith(".html") ||
+    reqUrl.pathname.endsWith("/");
+
   if (isDoc) {
     event.respondWith(
       fetch(event.request)
         .then((resp) => {
-          if (resp && resp.status === 200) {
+          if (resp && resp.ok && resp.type === "basic") {
             const copy = resp.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return resp;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(event.request, { ignoreSearch: true }))
     );
     return;
   }
@@ -51,7 +67,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((resp) => {
-        if (resp && resp.status === 200 && event.request.method === "GET") {
+        if (resp && resp.ok && resp.type === "basic") {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }

@@ -23,12 +23,13 @@ body {
   background-color: var(--bg-color);
   color: var(--text);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 6px 4px;
-  overflow-x: hidden;
+  padding: max(6px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+  overflow-wrap: break-word;
 }
 
 #confettiCanvas {
@@ -37,8 +38,14 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   pointer-events: none;
   z-index: 9999;
+}
+
+:where(a:any-link, button, input, [tabindex="0"]):focus-visible {
+  outline: 3px solid #845EC2;
+  outline-offset: 3px;
 }
 
 /* Top Header */
@@ -138,6 +145,7 @@ header {
   flex-direction: column;
   gap: 10px;
   min-height: calc(100vh - 72px);
+  min-height: calc(100dvh - 72px);
   justify-content: space-between;
 }
 
@@ -320,8 +328,13 @@ header {
   position: fixed;
   top: 0;
   left: 0;
+  margin: 0;
+  border: none;
+  max-width: none;
+  max-height: none;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: rgba(45, 52, 54, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -330,9 +343,16 @@ header {
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 8px;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  overscroll-behavior: contain;
 }
-.trace-modal.open {
+.trace-modal::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.trace-modal.open,
+dialog.trace-modal[open] {
   display: flex;
 }
 
@@ -655,16 +675,28 @@ body.is-landscape #landscapeContainer {
   position: fixed;
   top: 0;
   left: 0;
+  margin: 0;
+  border: none;
+  max-width: none;
+  max-height: none;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: rgba(0,0,0,0.6);
   display: none;
   align-items: center;
   justify-content: center;
   z-index: 5000;
-  padding: 16px;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overscroll-behavior: contain;
 }
-.settings-modal.open {
+.settings-modal::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.settings-modal.open,
+dialog.settings-modal[open] {
   display: flex;
 }
 
@@ -749,4 +781,36 @@ input:checked + .slider:before {
   font-size: 1.1rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .header-btn,
+  .lang-flag-btn {
+    position: relative;
+  }
+  .header-btn::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+  }
+  .lang-flag-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+  .picker-close-btn,
+  .close-trace-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-cue-icon,
+  .start-cue-ring {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -108,7 +108,24 @@ function createMockElement(id = "", onIdChange = null) {
     clientWidth: 820,
     clientHeight: 330,
     children: [],
+    open: false,
     onclick: null,
+    _attrs: new Map(),
+    getAttribute(k) {
+      return el._attrs.has(k) ? el._attrs.get(k) : null;
+    },
+    setAttribute(k, v) {
+      el._attrs.set(k, String(v));
+    },
+    removeAttribute(k) {
+      el._attrs.delete(k);
+    },
+    showModal() {
+      el.open = true;
+    },
+    close() {
+      el.open = false;
+    },
     get innerText() {
       return innerTextValue;
     },
@@ -127,6 +144,10 @@ function createMockElement(id = "", onIdChange = null) {
     appendChild(child) {
       el.children.push(child);
       return child;
+    },
+    replaceChildren(...nodes) {
+      el.children = [...nodes];
+      innerHtmlValue = "";
     },
     addEventListener(type, fn) {
       if (!listeners.has(type)) listeners.set(type, []);

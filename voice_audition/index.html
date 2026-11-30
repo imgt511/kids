@@ -270,7 +270,7 @@
     function renderVoiceButtons() {
       const sel = document.getElementById("voiceSelect");
       if (sel) {
-        sel.innerHTML = "";
+        sel.replaceChildren();
         VOICES.forEach((v) => {
           const opt = document.createElement("option");
           opt.value = v.id;

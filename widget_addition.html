@@ -2,8 +2,15 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Math Addition (On Hold) | บวกเลขหรรษา</title>
+  <meta name="theme-color" content="#FFFDF5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kids Studio">
+  <link rel="apple-touch-icon" href="./img/icon-180.png">
+  <link rel="manifest" href="./manifest.json">
   <style>
     :root {
       --primary: #4ECDC4;
@@ -28,10 +35,15 @@
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      min-height: -webkit-fill-available;
-      padding: 16px 12px;
-      overflow-x: hidden;
+      min-height: 100dvh;
+      padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      overflow-wrap: break-word;
       touch-action: manipulation;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid #10B981;
+      outline-offset: 3px;
     }
 
     header {
@@ -275,22 +287,50 @@
       left: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       pointer-events: none;
       z-index: 1999;
+    }
+
+    @media (pointer: coarse) {
+      .lang-flag-btn,
+      .home-nav-btn {
+        position: relative;
+      }
+      .lang-flag-btn::after {
+        content: "";
+        position: absolute;
+        inset: -8px -4px;
+      }
+      .home-nav-btn::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fruit-item,
+      .option-btn.wrong {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <canvas id="confettiCanvas"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <header>
     <div style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 440px;">
-      <a href="index.html" style="text-decoration:none; width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; border: 2px solid #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.06);" title="กลับหน้ารวมแอป (Home Portal)" data-title-th="กลับหน้ารวมแอป" data-title-en="Home Studio Hub">🏠</a>
-      <div class="app-title-badge notranslate" translate="no" style="flex: 1; min-width: 0;" data-i18n-th="➕ บวกเลขหรรษา (Addition)" data-i18n-en="➕ Math Addition">➕ บวกเลขหรรษา (Addition)</div>
+      <a href="index.html" class="home-nav-btn" style="text-decoration:none; width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; border: 2px solid #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.06);" title="กลับหน้ารวมแอป (Home Portal)" aria-label="กลับหน้ารวมแอป" data-title-th="กลับหน้ารวมแอป" data-title-en="Home Studio Hub">🏠</a>
+      <h1 class="app-title-badge notranslate" translate="no" style="flex: 1; min-width: 0;" data-i18n-th="➕ บวกเลขหรรษา (Addition)" data-i18n-en="➕ Math Addition">➕ บวกเลขหรรษา (Addition)</h1>
       <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย">🇹🇭</button>
-        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English">🇬🇧</button>
+        <button type="button" class="lang-flag-btn active" data-set-lang="th" onclick="setUiLang('th')" title="ภาษาไทย" aria-label="ภาษาไทย">🇹🇭</button>
+        <button type="button" class="lang-flag-btn" data-set-lang="en" onclick="setUiLang('en')" title="English" aria-label="English">🇬🇧</button>
       </div>
     </div>
     <div class="on-hold-pill" data-i18n-th="⏸️ หมวดนี้พักไว้ก่อน (Status: On Hold)" data-i18n-en="⏸️ Status: On Hold">⏸️ หมวดนี้พักไว้ก่อน (Status: On Hold)</div>
@@ -431,7 +471,7 @@
       }
 
       const visualGrid = document.getElementById("mathVisualGrid");
-      visualGrid.innerHTML = "";
+      visualGrid.replaceChildren();
       for (let i = 0; i < n1; i++) {
         const span = document.createElement("div");
         span.className = "fruit-item";
@@ -461,9 +501,10 @@
       choices.sort(() => Math.random() - 0.5);
 
       const optContainer = document.getElementById("mathOptions");
-      optContainer.innerHTML = "";
+      optContainer.replaceChildren();
       choices.forEach(val => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "option-btn";
         btn.innerHTML = `${val} <span style="font-size:1.1rem; color:#888;">(${getThaiNumberStr(val)})</span>`;
         btn.onclick = () => {
@@ -545,6 +586,10 @@
 
     // Initialize Math Game
     generateMathQuestion();
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
   <script src="./ui_lang.js"></script>
 </body>
